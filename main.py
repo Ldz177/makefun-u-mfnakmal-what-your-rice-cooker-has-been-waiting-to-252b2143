@@ -23,9 +23,25 @@ def main() -> None:
         raise SystemExit(f"entry violates the gate: {len(ENTRY)} chars")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w",
-              encoding="utf-8", newline="") as f:
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+    # Write-back verification: read the file we just wrote and make
+    # sure disk holds exactly what we intended. A truncated or
+    # corrupted write must fail loudly here instead of silently
+    # handing the scorer an entry that can never pass the gate.
+    with open(out_path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != ENTRY:
+        raise SystemExit(
+            f"write-back mismatch: file holds {len(written)} chars, "
+            f"expected {len(ENTRY)}"
+        )
+    if "\n" in written or not 1 <= len(written) <= 140:
+        raise SystemExit(
+            f"written entry violates the gate: {len(written)} chars, "
+            f"newline present: {chr(10) in written}"
+        )
 
 
 if __name__ == "__main__":
