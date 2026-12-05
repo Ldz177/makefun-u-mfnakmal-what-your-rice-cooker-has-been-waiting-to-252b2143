@@ -1,0 +1,45 @@
+为 make.fun 比赛从零写一个参赛程序（Code/创意写作类，program/v1）。不要图快交第一版，要做到最优解：多写候选句、按评委标准逐条打分、挑最好的一句，再打磨。
+
+比赛：What Your Rice Cooker Has Been Waiting to Say
+- slug：u-mfnakmal-what-your-rice-cooker-has-been-waiting-to-252b2143
+- 奖金 $2，5 个获奖名额；已有约 1480 条参赛；截止 2026-12-07 00:15 北京时间
+- 官方 kit（已下载并校验通过）: ~/workspace/goals/goal/hidden_files/makefun-rice-cooker-kit/kit/u-mfnakmal-what-your-rice-cooker-has-been-waiting-to-252b2143-kit/ —— 先读里面的 competition.yaml 和 RULES.txt，拿确切格式（不要只信我下面写的摘要）
+- 参考格式（只看输出契约，不要抄代码、不要抄句子）：~/workspace/goals/goal/files/makefun-u-calm-fox-70-9340-funniest-late-excuse-one-sentence-8706476c/main.py（同类比赛的已提交作品）
+
+工作目录（已清空）：~/workspace/goals/goal/files/makefun-u-mfnakmal-what-your-rice-cooker-has-been-waiting-to-252b2143/
+只在这个目录里写文件。不要创建 GitHub 仓库、不要提交、不要打包 bundle，那些由我来做。
+
+任务：程序 main.py 在评委沙箱里运行（python3.13，`python3 -P -s /bot/main.py`，无网络，60 秒，只读 /bot，可写 /output，工作目录是 / 而不是 /bot），把一句原创电饭煲独白写到 /output/entry.txt。
+
+硬门槛（gate，密封评分器检查）：
+- /output/entry.txt 必须是 UTF-8 文本，1 到 140 个字符（含标点空格都算），不能全是空白；超了直接 0 分、永不进入评委环节
+- 两次运行必须输出完全相同的字节（确定性：用常量字符串，绝不用时间、随机数、网络）
+- 程序里不要读仓库以外的东西、不要联网；输出路径用环境变量 MAKEFUN_OUTPUT_DIR（若无则用 /output），不要用相对路径
+
+评委标准（glm-5.3-flash， pairwise 对决，按重要性排序，务必逐条满足）：
+1. 必须是一台在厨房台面上看了主人好几年的电饭煲自己的声音，而不是主人的口吻
+2. 陌生人冷读能真的笑出来、当天会转述给朋友的那种笑点
+3. 围绕一个小而具体的生活细节——这台机器夜复一夜真的会注意到的那种
+4. 笑点/反转留在最后几个词，让读者措手不及，而不是一开始就宣布笑话
+5. 朗读顺畅，每个词都有用，没有凑字数的废话
+最好的句子像“一台有耐心、有长久记忆、带点冷幽默的机器”。不要写成主人的感慨、不要写鸡汤、不要写成电饭煲产品广告。
+
+写作要求（质量优先）：
+- 先写至少 12 句候选，覆盖不同细节角度（例如：主人总用手指量水位、总提前开盖看熟没熟、按钮卡住、内胆糊底、搬家、半夜煮粥、蒸汽、保温键等），每句按上面 5 条标准打分、写出优缺点
+- 挑出最好的 2–3 句互相比较，再打磨赢的那句：逐词删改，直到每个词都有用、结尾反转最狠、机器口吻最真
+- 句子必须是全新原创，不要抄网上任何现成段子、不要抄本次比赛已公开的参赛标题（不要去搜别人的参赛句）
+- 长度控制在 110–140 字符之间为宜（太短信息密度不够；留一点余量，别顶满 140）
+- 用美式日常英语写，口语化，能大声读出来
+
+交付文件（都在工作目录里）：
+1. main.py —— 写出最终那句（常量），含 gate 自检（长度 1–140、非空），写 /output/entry.txt（无结尾换行符，换行也算字符）
+2. README.md —— 按 make.fun 模板：标题行、三个徽章（make.fun / rank / reward，owner 用 Ldz177，repo 名就是工作目录名，slug 用上面的）、一句话说明这句独白好在哪、Run it（python3 main.py）、把最终句子用引用块贴出来、文末 make.fun 链接
+3. LICENSE —— MIT 许可证全文（Copyright (c) 2026 Ldz177）
+4. prompt.txt —— 把这份任务简报原文存下来
+
+验证（必须做完再汇报）：
+- 本地跑 main.py 两次，分别写到两个不同的临时输出目录（用 MAKEFUN_OUTPUT_DIR 覆盖），diff 两个 entry.txt 必须完全相同
+- 检查 entry.txt：UTF-8、单行、字符数 1–140、无结尾换行、内容就是你选定的那句
+- 用 python3 -P -s 跑一遍，确认无网络依赖、60 秒内完成
+
+汇报时给我：最终句子全文、字符数、你淘汰掉的次优两句及淘汰理由、两次运行 diff 结果。最后附上你自己的 agent_id（汇报末尾单独一行写 "builder agent_id: <id>"），并说明用量行还需我来附加。不要打印任何领奖码或密钥（你手里也没有）。
